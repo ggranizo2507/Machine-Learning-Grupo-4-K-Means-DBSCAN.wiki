@@ -12,7 +12,7 @@ Bienvenido a la documentación técnica completa del proyecto. Esta wiki explica
 |---|---|---|
 | 01 | [[01 ‒ Contexto y Dataset]] | El problema del burnout, por qué aprendizaje no supervisado, descripción de variables |
 | 02 | [[02 ‒ EDA y Preprocesamiento]] | Estadísticas, valores nulos, correlaciones, OneHotEncoder, diagnóstico automático de Scaler |
-| 03 | [[03 ‒ K-Means]] | Selección de k con 4 métricas, ranking combinado, centroides, etiquetado, validación |
+| 03 | [[03 ‒ KMeans]] | Selección de k con 4 métricas, ranking combinado, centroides, etiquetado, validación |
 | 04 | [[04 ‒ DBSCAN]] | K-Distance Graph, maldición de la dimensionalidad, rol como detector de outliers |
 | 05 | [[05 ‒ PCA y t-SNE]] | Loadings, interpretación de ejes, comparativa de fidelidad dimensional |
 | 06 | [[06 ‒ Anomalías]] | Isolation Forest, LOF, estrategia de consenso, perfil de anomalías |
