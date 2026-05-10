@@ -1,4 +1,4 @@
-# 01 — Contexto del Problema y Dataset
+# 01 - Contexto del Problema y Dataset
 
 ## El problema: burnout en equipos de software
 
