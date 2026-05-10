@@ -14,7 +14,7 @@ Bienvenido a la documentación técnica completa del proyecto. Esta wiki explica
 | 02 | [[02 ‒ EDA y Preprocesamiento]] | Estadísticas, valores nulos, correlaciones, OneHotEncoder, diagnóstico automático de Scaler |
 | 03 | [[03 ‒ KMeans]] | Selección de k con 4 métricas, ranking combinado, centroides, etiquetado, validación |
 | 04 | [[04 ‒ DBSCAN]] | K-Distance Graph, maldición de la dimensionalidad, rol como detector de outliers |
-| 05 | [[05 ‒ PCA y t-SNE]] | Loadings, interpretación de ejes, comparativa de fidelidad dimensional |
+| 05 | [[05 ‒ PCA y tSNE]] | Loadings, interpretación de ejes, comparativa de fidelidad dimensional |
 | 06 | [[06 ‒ Anomalías]] | Isolation Forest, LOF, estrategia de consenso, perfil de anomalías |
 | 07 | [[07 ‒ Perfiles y Conclusiones]] | Perfiles identificados, reflexión comparativa, recomendaciones de negocio |
 | 08 | [[08 ‒ Limitaciones y Mejoras]] | 6 limitaciones con código de mejora ejecutable |
