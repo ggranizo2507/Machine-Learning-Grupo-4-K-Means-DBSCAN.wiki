@@ -10,14 +10,14 @@ Bienvenido a la documentación técnica completa del proyecto. Esta wiki explica
 
 | # | Página | Contenido |
 |---|---|---|
-| 01 | [Contexto y Dataset][[01 ‒ Contexto y Dataset]] | El problema del burnout, por qué aprendizaje no supervisado, descripción de variables |
-| 02 | [EDA y Preprocesamiento](02-eda-y-preprocesamiento) | Estadísticas, valores nulos, correlaciones, OneHotEncoder, diagnóstico automático de Scaler |
-| 03 | [K-Means](03-kmeans) | Selección de k con 4 métricas, ranking combinado, centroides, etiquetado, validación |
-| 04 | [DBSCAN](04-dbscan) | K-Distance Graph, maldición de la dimensionalidad, rol como detector de outliers |
-| 05 | [PCA y t-SNE](05-pca-tsne) | Loadings, interpretación de ejes, comparativa de fidelidad dimensional |
-| 06 | [Anomalías](06-anomalias) | Isolation Forest, LOF, estrategia de consenso, perfil de anomalías |
-| 07 | [Perfiles y Conclusiones](07-perfiles-y-conclusiones) | Perfiles identificados, reflexión comparativa, recomendaciones de negocio |
-| 08 | [Limitaciones y Mejoras](08-limitaciones-y-mejoras) | 6 limitaciones con código de mejora ejecutable |
+| 01 | [[01 ‒ Contexto y Dataset]] | El problema del burnout, por qué aprendizaje no supervisado, descripción de variables |
+| 02 | [[02 ‒ EDA y Preprocesamiento]] | Estadísticas, valores nulos, correlaciones, OneHotEncoder, diagnóstico automático de Scaler |
+| 03 | [[03 ‒ K-Means]] | Selección de k con 4 métricas, ranking combinado, centroides, etiquetado, validación |
+| 04 | [[04 ‒ DBSCAN]] | K-Distance Graph, maldición de la dimensionalidad, rol como detector de outliers |
+| 05 | [[05 ‒ PCA y t-SNE]] | Loadings, interpretación de ejes, comparativa de fidelidad dimensional |
+| 06 | [[06 ‒ Anomalías]] | Isolation Forest, LOF, estrategia de consenso, perfil de anomalías |
+| 07 | [[07 ‒ Perfiles y Conclusiones]] | Perfiles identificados, reflexión comparativa, recomendaciones de negocio |
+| 08 | [[08 ‒ Limitaciones y Mejoras]] | 6 limitaciones con código de mejora ejecutable |
 
 ---
 
@@ -81,7 +81,5 @@ Bienvenido a la documentación técnica completa del proyecto. Esta wiki explica
 ## 🔗 Recursos
 
 - [README del repositorio](../README.md)
-- [Notebook en Google Colab](https://colab.research.google.com) *(subir manualmente)*
 - [Dataset en Kaggle](https://www.kaggle.com/datasets/asifxzaman/developer-burnout-prediction-dataset7000-samples)
 - [Documentación scikit-learn — Clustering](https://scikit-learn.org/stable/modules/clustering.html)
-
