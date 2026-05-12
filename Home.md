@@ -36,10 +36,3 @@ Este proyecto demuestra que el aprendizaje no supervisado puede identificar **pe
 El **feature engineering** (5 variables sin doble conteo) mejoró el Silhouette Score un +71% respecto al espacio original con redundancia. Un buen diseño del espacio de features vale más que la elección del algoritmo.
 
 ---
-
-## 🔗 Recursos
-
-- 📓 [Notebook en Google Colab](../KMeans_DBSCAN_anomalias_Grupo_4.ipynb)
-- 📊 [Dataset en Kaggle](https://www.kaggle.com/datasets/asifxzaman/developer-burnout-prediction-dataset7000-samples)
-- 📄 [README del repositorio](../README.md)
-- 📜 [Licencia MIT](../LICENSE)
