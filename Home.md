@@ -1,85 +1,45 @@
-# 📚 Wiki — Clasificación de Perfiles de Burnout en Desarrolladores
+# 📚 Wiki — Developer Burnout Profiling
 
-> **Universidad:** UEES · **Asignatura:** Machine Learning · **Grupo:** 4
-
-Bienvenido a la documentación técnica completa del proyecto. Esta wiki explica en detalle cada decisión metodológica, cada modelo implementado y cada resultado obtenido.
-
----
-
-## 🗂️ Páginas de la Wiki
-
-| # | Página | Contenido |
-|---|---|---|
-| 01 | [[01 ‒ Contexto y Dataset]] | El problema del burnout, por qué aprendizaje no supervisado, descripción de variables |
-| 02 | [[02 ‒ EDA y Preprocesamiento]] | Estadísticas, valores nulos, correlaciones, OneHotEncoder, diagnóstico automático de Scaler |
-| 03 | [[03 ‒ KMeans]] | Selección de k con 4 métricas, ranking combinado, centroides, etiquetado, validación |
-| 04 | [[04 ‒ DBSCAN]] | K-Distance Graph, maldición de la dimensionalidad, rol como detector de outliers |
-| 05 | [[05 ‒ PCA y tSNE]] | Loadings, interpretación de ejes, comparativa de fidelidad dimensional |
-| 06 | [[06 ‒ Anomalías]] | Isolation Forest, LOF, estrategia de consenso, perfil de anomalías |
-| 07 | [[07 ‒ Perfiles y Conclusiones]] | Perfiles identificados, reflexión comparativa, recomendaciones de negocio |
-| 08 | [[08 ‒ Limitaciones y Mejoras]] | 6 limitaciones con código de mejora ejecutable |
+> **Documentación técnica completa del proyecto de aprendizaje no supervisado**
+> Universidad UEES · Machine Learning · Grupo 4 · Semana 3
 
 ---
 
-## ⚡ Resumen ejecutivo en 60 segundos
+## Índice de Contenidos
 
-**Problema:** ¿Podemos segmentar automáticamente 7.000 desarrolladores en perfiles de riesgo de burnout sin usar la etiqueta de clasificación?
-
-**Respuesta:** Sí. K-Means con k=2 identifica dos perfiles claramente diferenciados:
-- 🔴 **Perfil Sobrecargado** — alto estrés, muchas horas, poco sueño → alto riesgo
-- 🟢 **Perfil Equilibrado** — estrés moderado, hábitos saludables → bajo riesgo
-
-**Hallazgo adicional:** ~175 desarrolladores (2.5 %) marcados por consenso Isolation Forest + LOF no encajan en ningún patrón — son los casos más urgentes de atención individual.
-
-**Limitación principal:** Silhouette Score bajo (~0.14) por variables estadísticamente independientes → mejora posible con pipeline PCA→KMeans.
-
----
-
-## 🧭 Mapa de decisiones del proyecto
-
-```
-¿Cuántos datos? 7.000 × 11 variables numéricas
-       │
-       ▼
-¿Correlaciones? Sí — daily_work_hours ↔ screen_time (r=0.93) → documentada como limitación
-       │
-       ▼
-¿Scaler? StandardScaler — diagnóstico automático: 0 outliers IQR
-       │
-       ▼
-¿Cuántos clusters? k=2 — ranking combinado de 4 métricas en rango 2-12
-       │
-       ▼
-¿K-Means o DBSCAN? Ambos — complementarios:
-   K-Means → segmenta los 7.000 desarrolladores en perfiles
-   DBSCAN  → detecta los ~350 con perfil atípico (1 cluster + ruido en 11D)
-       │
-       ▼
-¿Cómo visualizar? PCA (interpretable) + t-SNE (fiel) — comparativa cuantitativa
-       │
-       ▼
-¿Casos urgentes? Consenso IF+LOF → ~175 developers marcados por ambos métodos
-```
+| Página | Descripción |
+|--------|-------------|
+| **[01 · Contexto y Objetivo](01_contexto_y_objetivo)** | Problema de negocio, pregunta central y enfoque metodológico |
+| **[02 · Estructura del Dataset](02_estructura_del_dataset)** | Variables, tipos, estadísticas descriptivas y diagnóstico de naturaleza |
+| **[03 · Metodología](03_metodologia)** | Pipeline completo: EDA → FE → Preprocesamiento → Modelos → Validación |
+| **[04 · Feature Engineering](04_feature_engineering)** | Decisiones de exclusión, variables compuestas y verificación anti-leakage |
+| **[05 · Resultados K-Means](05_resultados_kmeans)** | Selección de k, perfiles descubiertos, validación y generalización |
+| **[06 · Resultados DBSCAN](06_resultados_dbscan)** | Parámetros, resultado de 1 cluster, rol como detector de outliers |
+| **[07 · Reducción de Dimensionalidad](07_reduccion_dimensionalidad)** | PCA (loadings, varianza) y t-SNE (fidelidad al clustering) |
+| **[08 · Detección de Anomalías](08_deteccion_anomalias)** | Isolation Forest, LOF y análisis del consenso |
+| **[09 · Conclusiones y Limitaciones](09_conclusiones)** | Hallazgos de negocio, limitaciones y mejoras propuestas |
 
 ---
 
-## 📊 Métricas clave de referencia
+## ⚡ Resumen Ejecutivo
 
-| Métrica | Valor |
-|---|---|
-| Dataset | 7.000 registros × 12 variables |
-| Variables en el modelo | 11 (excluye `burnout_level`) |
-| Valores nulos (NaN) | 140 filas (2 %) — imputados con mediana |
-| k óptimo K-Means | 2 |
-| Silhouette Score | ~0.14 |
-| PCA varianza 2D | ~34.5 % |
-| DBSCAN resultado | 1 cluster + ~5 % ruido |
-| Anomalías consenso IF+LOF | ~2.5 % ≈ 175 desarrolladores |
+Este proyecto demuestra que el aprendizaje no supervisado puede identificar **perfiles de riesgo de burnout** en desarrolladores usando únicamente variables de comportamiento y hábitos, sin necesitar la etiqueta diagnóstica.
+
+### Hallazgos en tres líneas
+
+1. **K-Means (k=2)** descubrió dos perfiles claros: *Sobrecargado* (alto riesgo) y *Equilibrado* (bajo riesgo), validados con test Chi² (p < 0.05).
+2. **DBSCAN** confirmó que el dataset tiene densidad uniforme; su valor principal es detectar el ~5% de desarrolladores estadísticamente atípicos.
+3. **Isolation Forest + LOF** identificaron un ~2.5% de consenso — candidatos prioritarios para intervención individual urgente.
+
+### La decisión más impactante
+
+El **feature engineering** (5 variables sin doble conteo) mejoró el Silhouette Score un +71% respecto al espacio original con redundancia. Un buen diseño del espacio de features vale más que la elección del algoritmo.
 
 ---
 
 ## 🔗 Recursos
 
-- [README del repositorio](../README.md)
-- [Dataset en Kaggle](https://www.kaggle.com/datasets/asifxzaman/developer-burnout-prediction-dataset7000-samples)
-- [Documentación scikit-learn — Clustering](https://scikit-learn.org/stable/modules/clustering.html)
+- 📓 [Notebook en Google Colab](../KMeans_DBSCAN_anomalias_Grupo_4.ipynb)
+- 📊 [Dataset en Kaggle](https://www.kaggle.com/datasets/asifxzaman/developer-burnout-prediction-dataset7000-samples)
+- 📄 [README del repositorio](../README.md)
+- 📜 [Licencia MIT](../LICENSE)
