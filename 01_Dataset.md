@@ -1,6 +1,6 @@
 # 📊 01 · Dataset
 
-> [🏠 Home](./Home) · **01 Dataset** · [02 →](./02_Seleccion_Variables_Leakage)
+> [🏠 Home](./Home) · **01 Dataset** · [02 Selección de Variables y Leakage →](./02_Seleccion_Variables_Leakage)
 
 ---
 
