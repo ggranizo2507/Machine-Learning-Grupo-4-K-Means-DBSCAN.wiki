@@ -18,7 +18,7 @@ Esta wiki documenta cada etapa del análisis de aprendizaje no supervisado aplic
 | — | **[Home](Home)** | Esta página — presentación y navegación |
 | 1 | **[Dataset y Variables](01_Dataset_y_Variables)** | Origen, 12 variables, naturaleza sintética del dataset |
 | 2 | **[EDA — Análisis Exploratorio](02_EDA_Analisis_Exploratorio)** | Distribuciones, NaN, correlaciones Pearson y Spearman (Pasos 3A–3H) |
-| 3 | **[Selección de Variables y Feature Engineering](03_Seleccion_Variables_Feature_Engineering.md)** | Exclusiones justificadas, verificación de leakage, 3 features construidas (Paso 4) |
+| 3 | **[Selección de Variables y Feature Engineering](03_Seleccion_Variables_Feature_Engineering)** | Exclusiones justificadas, verificación de leakage, 3 features construidas (Paso 4) |
 | 4 | **[Preprocesamiento](04_Preprocesamiento.md)** | Split train/val, imputación, diagnóstico de scaler, escalado (Paso 5) |
 | 5 | **[K-Means — Selección de k y Entrenamiento](05_KMeans_Seleccion_k_y_Entrenamiento.md)** | Ranking de 4 métricas, k=2, heatmap de centroides, validación (Pasos 6–8) |
 | 6 | **[DBSCAN — Clustering por Densidad](06_DBSCAN_Clustering_por_Densidad.md)** | K-Distance Graph, resultado de 1 cluster, interpretación diagnóstica (Paso 9) |
