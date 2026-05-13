@@ -1,6 +1,6 @@
 # 📊 01 — Dataset y Variables
  
-> **Navegación:** [← Home](Home.md) · [EDA →](02_EDA_Analisis_Exploratorio.md)
+> **Navegación:** [← Home](Home) · [EDA →](02_EDA_Analisis_Exploratorio)
  
 ---
  
