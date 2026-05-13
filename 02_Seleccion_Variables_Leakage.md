@@ -1,6 +1,6 @@
 # 🚫 02 · Selección de Variables y Análisis de Leakage
 
-> [← 01 Dataset](./01_Dataset.md) · [🏠 Home](./Home.md) · [03 Feature Engineering →](./03_Feature_Engineering.md)
+> [← 01 Dataset](./01_Dataset) · [🏠 Home](./Home) · [03 Feature Engineering →](./03_Feature_Engineering)
 
 ---
 
@@ -157,4 +157,4 @@ Las variables marcadas como "absorbidas" no entran directamente sino a través d
 
 ---
 
-> [← 01 Dataset](./01_Dataset.md) · [🏠 Home](./Home.md) · [03 Feature Engineering →](./03_Feature_Engineering.md)
+> [← 01 Dataset](./01_Dataset) · [🏠 Home](./Home) · [03 Feature Engineering →](./03_Feature_Engineering)
