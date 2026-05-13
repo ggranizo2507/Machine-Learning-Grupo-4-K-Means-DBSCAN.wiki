@@ -1,6 +1,6 @@
 # 📊 01 · Dataset
 
-> [🏠 Home](./Home.md) · **01 Dataset** · [02 →](./02_Seleccion_Variables_Leakage.md)
+> [🏠 Home](./Home) · **01 Dataset** · [02 →](./02_Seleccion_Variables_Leakage)
 
 ---
 
@@ -174,4 +174,4 @@ Ningún par de variables presentó diferencia `|Spearman − Pearson| > 0.10` (d
 
 ---
 
-> [← Home](./Home.md) · [02 Selección de Variables y Leakage →](./02_Seleccion_Variables_Leakage.md)
+> [← Home](./Home) · [02 Selección de Variables y Leakage →](./02_Seleccion_Variables_Leakage)
