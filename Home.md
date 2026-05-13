@@ -19,13 +19,13 @@ Esta wiki documenta cada etapa del análisis de aprendizaje no supervisado aplic
 | 1 | **[Dataset y Variables](01_Dataset_y_Variables)** | Origen, 12 variables, naturaleza sintética del dataset |
 | 2 | **[EDA — Análisis Exploratorio](02_EDA_Analisis_Exploratorio)** | Distribuciones, NaN, correlaciones Pearson y Spearman (Pasos 3A–3H) |
 | 3 | **[Selección de Variables y Feature Engineering](03_Seleccion_Variables_Feature_Engineering)** | Exclusiones justificadas, verificación de leakage, 3 features construidas (Paso 4) |
-| 4 | **[Preprocesamiento](04_Preprocesamiento.md)** | Split train/val, imputación, diagnóstico de scaler, escalado (Paso 5) |
-| 5 | **[K-Means — Selección de k y Entrenamiento](05_KMeans_Seleccion_k_y_Entrenamiento.md)** | Ranking de 4 métricas, k=2, heatmap de centroides, validación (Pasos 6–8) |
-| 6 | **[DBSCAN — Clustering por Densidad](06_DBSCAN_Clustering_por_Densidad.md)** | K-Distance Graph, resultado de 1 cluster, interpretación diagnóstica (Paso 9) |
-| 7 | **[Reducción Dimensional: PCA y t-SNE](07_Reduccion_Dimensional_PCA_tSNE.md)** | Varianza, loadings, fidelidad, cuándo usar cada técnica (Paso 10) |
-| 8 | **[Detección de Anomalías: IF y LOF](08_Deteccion_Anomalias_IF_LOF.md)** | Isolation Forest, LOF, consenso, cruce con DBSCAN (Paso 11) |
-| 9 | **[Perfiles Identificados y Resultados](09_Perfiles_Identificados_y_Resultados.md)** | 3 perfiles, tabla comparativa de modelos, resumen ejecutivo (Pasos 12–15) |
-| 10 | **[Limitaciones y Recomendaciones](10_Limitaciones_y_Recomendaciones.md)** | 5 limitaciones documentadas con propuestas de abordaje |
+| 4 | **[Preprocesamiento](04_Preprocesamiento)** | Split train/val, imputación, diagnóstico de scaler, escalado (Paso 5) |
+| 5 | **[K-Means — Selección de k y Entrenamiento](05_KMeans_Seleccion_k_y_Entrenamiento)** | Ranking de 4 métricas, k=2, heatmap de centroides, validación (Pasos 6–8) |
+| 6 | **[DBSCAN — Clustering por Densidad](06_DBSCAN_Clustering_por_Densidad)** | K-Distance Graph, resultado de 1 cluster, interpretación diagnóstica (Paso 9) |
+| 7 | **[Reducción Dimensional: PCA y t-SNE](07_Reduccion_Dimensional_PCA_tSNE)** | Varianza, loadings, fidelidad, cuándo usar cada técnica (Paso 10) |
+| 8 | **[Detección de Anomalías: IF y LOF](08_Deteccion_Anomalias_IF_LOF)** | Isolation Forest, LOF, consenso, cruce con DBSCAN (Paso 11) |
+| 9 | **[Perfiles Identificados y Resultados](09_Perfiles_Identificados_y_Resultados)** | 3 perfiles, tabla comparativa de modelos, resumen ejecutivo (Pasos 12–15) |
+| 10 | **[Limitaciones y Recomendaciones](10_Limitaciones_y_Recomendaciones)** | 5 limitaciones documentadas con propuestas de abordaje |
  
 ---
  
