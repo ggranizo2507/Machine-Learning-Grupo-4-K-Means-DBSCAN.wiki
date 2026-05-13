@@ -17,16 +17,16 @@ El análisis demuestra que es posible identificar perfiles latentes de riesgo us
 
 | # | Página | Contenido principal |
 |---|---|---|
-| 01 | [📊 Dataset](./01_Dataset.md) | Fuente, 12 variables, estadísticas descriptivas, diagnóstico sintético |
-| 02 | [🚫 Selección de variables y Leakage](./02_Seleccion_Variables_Leakage.md) | Por qué se excluyen `burnout_level` y `stress_level`, experimento comparativo |
-| 03 | [⚙️ Feature Engineering](./03_Feature_Engineering.md) | 3 features compuestas, espacio final de 4 variables, verificación anti-leakage |
-| 04 | [🧹 Preprocesamiento](./04_Preprocesamiento.md) | Split 80/20, imputación por mediana, diagnóstico automático de scaler |
-| 05 | [📐 K-Means: selección de k](./05_KMeans_Seleccion_k.md) | 4 métricas, método del codo, ranking combinado, decisión k=2 |
-| 06 | [🔵 K-Means: perfiles y validación](./06_KMeans_Perfiles.md) | Heatmap de centroides, etiquetado, test Chi², interpretabilidad avanzada |
-| 07 | [🌑 DBSCAN](./07_DBSCAN.md) | K-Distance Graph, maldición de la dimensionalidad, outliers |
-| 08 | [📉 Reducción dimensional](./08_Reduccion_Dimensional.md) | PCA (loadings, varianza), t-SNE (vecindad local), comparativa |
-| 09 | [🚨 Detección de anomalías](./09_Deteccion_Anomalias.md) | Isolation Forest, LOF, consenso IF+LOF, cruce con DBSCAN |
-| 10 | [✅ Conclusiones](./10_Conclusiones.md) | Perfiles narrativos, tabla comparativa de modelos, limitaciones, recomendaciones |
+| 01 | [📊 Dataset](./01_Dataset) | Fuente, 12 variables, estadísticas descriptivas, diagnóstico sintético |
+| 02 | [🚫 Selección de variables y Leakage](./02_Seleccion_Variables_Leakage) | Por qué se excluyen `burnout_level` y `stress_level`, experimento comparativo |
+| 03 | [⚙️ Feature Engineering](./03_Feature_Engineering) | 3 features compuestas, espacio final de 4 variables, verificación anti-leakage |
+| 04 | [🧹 Preprocesamiento](./04_Preprocesamiento) | Split 80/20, imputación por mediana, diagnóstico automático de scaler |
+| 05 | [📐 K-Means: selección de k](./05_KMeans_Seleccion_k) | 4 métricas, método del codo, ranking combinado, decisión k=2 |
+| 06 | [🔵 K-Means: perfiles y validación](./06_KMeans_Perfiles) | Heatmap de centroides, etiquetado, test Chi², interpretabilidad avanzada |
+| 07 | [🌑 DBSCAN](./07_DBSCAN) | K-Distance Graph, maldición de la dimensionalidad, outliers |
+| 08 | [📉 Reducción dimensional](./08_Reduccion_Dimensional) | PCA (loadings, varianza), t-SNE (vecindad local), comparativa |
+| 09 | [🚨 Detección de anomalías](./09_Deteccion_Anomalias) | Isolation Forest, LOF, consenso IF+LOF, cruce con DBSCAN |
+| 10 | [✅ Conclusiones](./10_Conclusiones) | Perfiles narrativos, tabla comparativa de modelos, limitaciones, recomendaciones |
 
 ---
 
