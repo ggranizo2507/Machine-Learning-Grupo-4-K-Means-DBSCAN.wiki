@@ -175,4 +175,4 @@ Diferencia máxima en todo el dataset: 0.009
 
 ---
 
-← [Inicio](00_Inicio.md) | [Feature Engineering →](02_Feature_Engineering)
+← [Inicio](Home) | [Feature Engineering →](02_Feature_Engineering)
