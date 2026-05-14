@@ -10,7 +10,7 @@ Bienvenido a la Wiki del proyecto. Esta documentación explica en detalle cada e
 
 | Página | Contenido |
 |--------|-----------|
-| [📊 EDA — Análisis Exploratorio](01_EDA.md) | Distribuciones, correlaciones, diagnóstico sintético |
+| [📊 EDA — Análisis Exploratorio](01_EDA) | Distribuciones, correlaciones, diagnóstico sintético |
 | [⚙️ Feature Engineering](02_Feature_Engineering.md) | Selección de variables, exclusiones y variables nuevas |
 | [🧹 Preprocesamiento](03_Preprocesamiento.md) | Split, imputación, escalado adaptativo |
 | [🔵 Modelo K-Means](04_KMeans.md) | Selección de k, entrenamiento, validación |
