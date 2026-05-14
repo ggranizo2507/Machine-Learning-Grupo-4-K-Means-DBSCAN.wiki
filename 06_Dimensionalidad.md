@@ -37,7 +37,7 @@ Con distribuciones altamente correlacionadas (r > 0.90):
   → 2 componentes capturarían 80-90% de varianza
 
 Con distribuciones poco correlacionadas (diseño del FE):
-  → 2 componentes capturan ~35% — resultado esperado y válido
+  → 2 componentes capturan ~63% — resultado esperado y válido
 ```
 
 Para capturar el 80% de varianza se necesitarían **4–5 componentes**.
