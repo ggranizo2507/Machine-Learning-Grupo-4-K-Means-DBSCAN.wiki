@@ -58,9 +58,9 @@ En el espacio de 4 variables del modelo, DBSCAN detecta una sola región densa. 
 
 ### PCA
 - **Rol:** Reducción de dimensionalidad e interpretabilidad
-- **Output clave:** ~35% de varianza en 2 componentes con loadings
+- **Output clave:** ~63% de varianza en 2 componentes con loadings
 - **Fortaleza:** Ejes interpretables; permite comunicación visual
-- **Limitación:** Pierde ~65% de información
+- **Limitación:** Pierde ~37% de información
 - **Recomendación de uso:** Comunicar hallazgos a perfiles no técnicos
 
 ### t-SNE
