@@ -11,13 +11,13 @@ Bienvenido a la Wiki del proyecto. Esta documentación explica en detalle cada e
 | Página | Contenido |
 |--------|-----------|
 | [📊 EDA — Análisis Exploratorio](01_EDA) | Distribuciones, correlaciones, diagnóstico sintético |
-| [⚙️ Feature Engineering](02_Feature_Engineering.md) | Selección de variables, exclusiones y variables nuevas |
-| [🧹 Preprocesamiento](03_Preprocesamiento.md) | Split, imputación, escalado adaptativo |
-| [🔵 Modelo K-Means](04_KMeans.md) | Selección de k, entrenamiento, validación |
-| [🌑 Modelo DBSCAN](05_DBSCAN.md) | K-Distance Graph, parámetros, maldición de la dimensionalidad |
-| [📐 Reducción de Dimensionalidad](06_Dimensionalidad.md) | PCA, t-SNE, comparativa |
-| [🚨 Detección de Anomalías](07_Anomalias.md) | Isolation Forest, LOF, consenso |
-| [📋 Conclusiones](08_Conclusiones.md) | Resumen integrado, hallazgos, limitaciones |
+| [⚙️ Feature Engineering](02_Feature_Engineering) | Selección de variables, exclusiones y variables nuevas |
+| [🧹 Preprocesamiento](03_Preprocesamiento) | Split, imputación, escalado adaptativo |
+| [🔵 Modelo K-Means](04_KMeans) | Selección de k, entrenamiento, validación |
+| [🌑 Modelo DBSCAN](05_DBSCAN) | K-Distance Graph, parámetros, maldición de la dimensionalidad |
+| [📐 Reducción de Dimensionalidad](06_Dimensionalidad) | PCA, t-SNE, comparativa |
+| [🚨 Detección de Anomalías](07_Anomalias) | Isolation Forest, LOF, consenso |
+| [📋 Conclusiones](08_Conclusiones) | Resumen integrado, hallazgos, limitaciones |
 
 ---
 
