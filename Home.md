@@ -1,148 +1,106 @@
 # 🏠 Wiki — Clasificación de Perfiles de Burnout en Desarrolladores
 
-> Documentación técnica completa del notebook `KMeans_DBSCAN_anomalias_Grupo_4.ipynb`
-> **Grupo 4 · Universidad UEES · Aprendizaje No Supervisado**
+> **Proyecto Grupo 4 | Aprendizaje No Supervisado | UEES**
+
+Bienvenido a la Wiki del proyecto. Esta documentación explica en detalle cada etapa del pipeline de análisis aplicado al dataset de burnout de desarrolladores.
 
 ---
 
-## 🎯 Pregunta central del proyecto
+## 🗺️ Mapa de la Wiki
 
-> **"Queremos descubrir perfiles de burnout de desarrolladores sin decirle al modelo quién tiene burnout alto, medio o bajo."**
-
-El análisis demuestra que es posible identificar perfiles latentes de riesgo usando exclusivamente variables de comportamiento y hábitos laborales —sin revelar al algoritmo la etiqueta `burnout_level`— y que los grupos descubiertos son estadísticamente coherentes con esa etiqueta cuando se usa como referencia externa de validación.
-
----
-
-## 🗺️ Mapa de navegación
-
-| # | Página | Contenido principal |
-|---|---|---|
-| 01 | [📊 Dataset](./01_Dataset) | Fuente, 12 variables, estadísticas descriptivas, diagnóstico sintético |
-| 02 | [🚫 Selección de variables y Leakage](./02_Seleccion_Variables_Leakage) | Por qué se excluyen `burnout_level` y `stress_level`, experimento comparativo |
-| 03 | [⚙️ Feature Engineering](./03_Feature_Engineering) | 3 features compuestas, espacio final de 4 variables, verificación anti-leakage |
-| 04 | [🧹 Preprocesamiento](./04_Preprocesamiento) | Split 80/20, imputación por mediana, diagnóstico automático de scaler |
-| 05 | [📐 K-Means: selección de k](./05_KMeans_Seleccion_k) | 4 métricas, método del codo, ranking combinado, decisión k=2 |
-| 06 | [🔵 K-Means: perfiles y validación](./06_KMeans_Perfiles) | Heatmap de centroides, etiquetado, test Chi², interpretabilidad avanzada |
-| 07 | [🌑 DBSCAN](./07_DBSCAN) | K-Distance Graph, maldición de la dimensionalidad, outliers |
-| 08 | [📉 Reducción dimensional](./08_Reduccion_Dimensional) | PCA (loadings, varianza), t-SNE (vecindad local), comparativa |
-| 09 | [🚨 Detección de anomalías](./09_Deteccion_Anomalias) | Isolation Forest, LOF, consenso IF+LOF, cruce con DBSCAN |
-| 10 | [✅ Conclusiones](./10_Conclusiones) | Perfiles narrativos, tabla comparativa de modelos, limitaciones, recomendaciones |
+| Página | Contenido |
+|--------|-----------|
+| [📊 EDA — Análisis Exploratorio](01_EDA.md) | Distribuciones, correlaciones, diagnóstico sintético |
+| [⚙️ Feature Engineering](02_Feature_Engineering.md) | Selección de variables, exclusiones y variables nuevas |
+| [🧹 Preprocesamiento](03_Preprocesamiento.md) | Split, imputación, escalado adaptativo |
+| [🔵 Modelo K-Means](04_KMeans.md) | Selección de k, entrenamiento, validación |
+| [🌑 Modelo DBSCAN](05_DBSCAN.md) | K-Distance Graph, parámetros, maldición de la dimensionalidad |
+| [📐 Reducción de Dimensionalidad](06_Dimensionalidad.md) | PCA, t-SNE, comparativa |
+| [🚨 Detección de Anomalías](07_Anomalias.md) | Isolation Forest, LOF, consenso |
+| [📋 Conclusiones](08_Conclusiones.md) | Resumen integrado, hallazgos, limitaciones |
 
 ---
 
-## 🔑 Conceptos clave del proyecto
+## 🎯 Pregunta Central del Proyecto
 
-### 1. ¿Por qué aprendizaje NO supervisado?
+> *"Queremos descubrir perfiles de burnout de desarrolladores sin decirle al modelo quién tiene burnout alto, medio o bajo."*
 
-El clustering no supervisado permite descubrir **estructura oculta en los datos** sin usar etiquetas previas. En este caso, los clusters revelan perfiles de comportamiento que se correlacionan con el burnout, pero que emergen de las *causas* observables —horas, hábitos, carga— no de la etiqueta resultado.
-
-```
-❌ Supervisado:     aprende a predecir burnout_level dado X  →  requiere etiqueta en entrenamiento
-✅ No supervisado:  descubre grupos en X, luego verifica si coinciden con burnout_level
-```
-
-### 2. La distinción fundamental: causa vs. etiqueta
-
-La variable `burnout_level` se excluye del entrenamiento por tres razones:
-
-1. **Evitar trampa metodológica:** el modelo re-descubriría la etiqueta, no patrones latentes
-2. **Simular producción real:** en campo, la etiqueta puede no estar disponible
-3. **Descubrir causas, no síntomas:** el clustering debe revelar estructura en el comportamiento
-
-### 3. Data leakage — el error más crítico evitado
-
-`stress_level` no es una variable independiente: es una codificación determinista de `burnout_level`. Una regla de tres condiciones la predice con **99.99% de precisión**:
-
-```
-stress < 35   → Low     | stress ∈ [35.02, 69.97] → Medium | stress ≥ 70 → High
-```
-
-Incluirla equivaldría a incluir `burnout_level` codificado como número continuo. El notebook demuestra este hallazgo con código reproducible en el Paso 4.
-
-### 4. El espacio final del modelo
-
-Después del análisis de leakage, redundancias y feature engineering, el clustering opera con **4 variables limpias**:
-
-| Variable | Fórmula | Qué captura |
-|---|---|---|
-| `caffeine_intake` | (original) | Compensación energética |
-| `ratio_trabajo_descanso` | `daily_work_hours / sleep_hours` | Desequilibrio vida-trabajo |
-| `carga_operativa` | `bugs_per_day + meetings_per_day` | Presión técnica + social combinada |
-| `indice_recuperacion` | `sleep_hours + exercise_hours` | Capacidad de recuperación física |
+El modelo se entrena **sin `burnout_level` ni `stress_level`**. Estas variables se usan exclusivamente al final, como referencia de validación externa.
 
 ---
 
-## 📊 Resumen de resultados
+## 🧠 Concepto Central: Aprendizaje No Supervisado
 
-| Modelo | Resultado principal | Uso recomendado |
-|---|---|---|
-| **K-Means (k=2)** | 2 perfiles: Alto Riesgo y Bajo Riesgo | Políticas grupales de bienestar |
-| **DBSCAN** | 1 bloque denso + ~5% outliers | Confirmar outliers globales |
-| **Isolation Forest** | ~5% anomalías globales | Revisión prioritaria rápida |
-| **LOF** | ~5% anomalías locales | Revisión contextual por equipo |
-| **Consenso IF+LOF** | ~1-2% — máxima confianza | Intervención individual urgente |
+El aprendizaje no supervisado permite encontrar **estructura oculta en los datos** sin contar con etiquetas predefinidas. En este proyecto:
+
+- **Clustering (K-Means, DBSCAN):** Agrupa desarrolladores según similitud en sus patrones de comportamiento.
+- **Reducción de dimensionalidad (PCA, t-SNE):** Proyecta el espacio multivariable en 2D para visualización e interpretación.
+- **Detección de anomalías (IF, LOF):** Identifica individuos estadísticamente atípicos que no encajan en ningún patrón esperado.
 
 ---
 
-## ⚡ Inicio rápido
+## 🔑 Decisiones Metodológicas Fundamentales
 
-### Dependencias
+### ¿Por qué excluir `stress_level`?
 
-```bash
-pip install pandas numpy matplotlib seaborn plotly scikit-learn scipy missingno
-```
+`stress_level` no es una variable independiente. Es una **codificación numérica determinista** de `burnout_level`:
 
-### Ejecución
+| `burnout_level` | Rango de `stress_level` |
+|----------------|------------------------|
+| Low | 0.00 — 35.00 |
+| Medium | 35.02 — 69.97 |
+| High | 70.01 — 100.00 |
 
-```python
-# En Google Colab — ajustar ruta antes de ejecutar
-FILE_PATH = '/content/drive/My Drive/ruta/developer_burnout_dataset.csv'
+Una regla de tres condiciones la predice con **99.99% de accuracy** (6,721 de 6,722 casos). Incluirla equivale a introducir el target dentro del modelo.
 
-# Ejecutar pasos en orden: 1 → 2 → 3 → ... → 15
-# Cada paso depende del anterior — no saltar celdas
-```
+### ¿Por qué hacer split en clustering?
 
-> El notebook incluye verificaciones de dependencias explícitas. Si se ejecuta fuera de orden, aparecerá un `AssertionError` o `RuntimeError` con instrucción de qué paso falta.
+Aunque el clustering no tiene variable objetivo, el split es importante para:
+1. **Imputer y scaler honestos:** sus parámetros no deben incorporar información de datos de validación.
+2. **Validación externa honesta:** comparar clusters con `burnout_level` sobre datos no vistos durante el ajuste del preprocesador.
 
 ---
 
-## 📐 Arquitectura del pipeline
+## 🏗️ Arquitectura General del Pipeline
 
 ```
-          ┌─────────────────────────────────────────────────────────┐
-          │                   RAW DATA (7,000 × 12)                 │
-          └──────────────────────────┬──────────────────────────────┘
-                                     │
-                              PASO 3: EDA
-                    (Correlaciones, diagnóstico, distribuciones)
-                                     │
-                       PASO 4: SELECCIÓN + FEATURE ENG.
-                    (Excluir leakage · Construir features)
-                                     │
-                              [4 variables limpias]
-                                     │
-                          PASO 5: PREPROCESAMIENTO
-                        (Split 80/20 · Imputar · Escalar)
-                                     │
-               ┌─────────────────────┴──────────────────────┐
-               │                                            │
-        PASOS 6–8                                      PASO 9
-         K-MEANS                                       DBSCAN
-        (k=2, 2 perfiles)                   (1 bloque + ~5% ruido)
-               │                                            │
-               └──────────────┬─────────────────────────────┘
-                               │
-                        PASO 10: REDUCCIÓN
-                        (PCA + t-SNE + fidelidad)
-                               │
-                        PASO 11: ANOMALÍAS
-                        (IF + LOF + consenso)
-                               │
-                    PASOS 12–15: CONCLUSIONES
-              (Panel visual · Perfiles · Recomendaciones)
+Dataset Raw
+    │
+    ├── EDA (Análisis Exploratorio)
+    │     └── Diagnóstico de datos + Selección de variables
+    │
+    ├── Feature Engineering
+    │     └── Exclusiones + Variables compuestas
+    │
+    ├── Preprocesamiento
+    │     └── Split + Imputación + Escalado
+    │
+    ├── K-Means ──────────────────────────► Perfiles de Burnout
+    │     └── Selección k + Entrenamiento + Validación
+    │
+    ├── DBSCAN ──────────────────────────► Outliers de Densidad
+    │     └── K-Distance + Parámetros
+    │
+    ├── PCA + t-SNE ─────────────────────► Visualización 2D
+    │
+    └── Isolation Forest + LOF ──────────► Anomalías Individuales
 ```
 
 ---
 
-*Navegar por las páginas de la Wiki usando los enlaces de la tabla de contenidos.*
-*Cada página incluye flechas de navegación al inicio y al final.*
+## 📂 Dataset
+
+- **Fuente:** [Kaggle](https://www.kaggle.com/datasets/asifxzaman/developer-burnout-prediction-dataset7000-samples)
+- **Tamaño:** 7,000 registros × 12 variables
+- **Naturaleza:** Sintético (distribuciones uniformes, sin outliers IQR, NaN al 2% MCAR)
+
+---
+
+## 👥 Equipo
+
+| Integrante | Rol |
+|-----------|-----|
+| Eduardo Alejandro Ceballos Jijón | Grupo 4 — UEES |
+| Guillermo Leonidas Granizo Veintimilla | Grupo 4 — UEES |
+| José Farid Ulloa Manzur | Grupo 4 — UEES |
+| Christian Xavier Valle Maridueña | Grupo 4 — UEES |
