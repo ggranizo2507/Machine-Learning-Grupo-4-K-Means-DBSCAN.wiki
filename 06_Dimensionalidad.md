@@ -28,24 +28,6 @@ pca = PCA(n_components=2, random_state=42)
 X_pca = pca.fit_transform(X_scaled)
 ```
 
-### ¿Por qué se captura solo ~35% de varianza en 2D?
-
-Esto **no es un error** del modelo. Ocurre porque las 4 variables del espacio final tienen **correlaciones bajas entre sí** (r < 0.70 en todos los pares, verificado en Paso 4C), lo que significa que cada variable aporta información genuinamente distinta que PCA no puede comprimir sin pérdida real.
-
-```
-Con distribuciones altamente correlacionadas (r > 0.90):
-  → 2 componentes capturarían 80-90% de varianza
-
-Con distribuciones poco correlacionadas (diseño del FE):
-  → 2 componentes capturan ~63% — resultado esperado y válido
-```
-
-Para capturar el 80% de varianza se necesitarían **4–5 componentes**.
-
-> ⚠️ Las visualizaciones 2D de PCA deben interpretarse como una **proyección parcial** — muestran la tendencia dominante, pero no representan el 65% restante de la estructura real.
-
----
-
 ## Paso 10.3 — Loadings: Interpretación Detallada
 
 Los loadings cuantifican la contribución de cada variable original a cada componente:
